@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            padding-top: 70px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 40px;
+        }
+
+        h2 {
+            color: #ffe082;
+            margin-bottom: 40px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        button {
+            width: 200px;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add {
+            background-color: #00c853;
+            color: white;
+        }
+
+        .view {
+            background-color: #2196f3;
+            color: white;
+        }
+
+        .search {
+            background-color: #9c27b0;
+            color: white;
+        }
+
+        .update {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .delete {
+            background-color: #f44336;
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎓 Student Management System</h1>
+
+        <h2>📊 Dashboard</h2>
+
+        <div class="buttons">
+
+            <!-- Add Student -->
+            <a href="/add_student">
+                <button class="add">
+                    ➕ Add Student
+                </button>
+            </a>
+
+            <!-- View Students -->
+            <a href="/view_students">
+                <button class="view">
+                    👨‍🎓 View Students
+                </button>
+            </a>
+
+            <!-- Search Student -->
+            <a href="/search_student">
+                <button class="search">
+                    🔍 Search Student
+                </button>
+            </a>
+
+            <!-- Update Student -->
+            <a href="/update_student">
+                <button class="update">
+                    ✏️ Update Student
+                </button>
+            </a>
+
+            <!-- Delete Student -->
+            <a href="/delete_student">
+                <button class="delete">
+                    🗑️ Delete Student
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Student</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3949ab;
+        }
+
+        h2 {
+            text-align: center;
+            color: #764ba2;
+        }
+
+        form {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        input {
+            width: 60%;
+            padding: 13px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 13px 25px;
+            background: #3949ab;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #3949ab;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .back-btn {
+            display: block;
+            width: 200px;
+            margin: 25px auto 0;
+            padding: 12px;
+            background: #ff9800;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 Student Management System</h1>
+
+    <h2>🔍 Search Student</h2>
+
+    <form method="POST" action="/search_student">
+
+        <input type="text"
+               name="name"
+               placeholder="Enter Student Name"
+               required>
+
+        <button type="submit">
+            🔍 Search
+        </button>
+
+    </form>
+
+
+    {% if students %}
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Email</th>
+        </tr>
+
+        {% for student in students %}
+
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+            <td>{{ student[4] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% elif request.method == "POST" %}
+
+    <h3 style="text-align:center; color:red;">
+        ❌ Student not found
+    </h3>
+
+    {% endif %}
+
+
+    <a href="/dashboard" class="back-btn">
+        🏠 Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

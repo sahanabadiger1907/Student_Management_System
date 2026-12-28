@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            background: white;
+            width: 400px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #185a9d;
+        }
+
+        h2 {
+            text-align: center;
+            color: #43a047;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: #43a047;
+            outline: none;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 13px;
+            background: #00c853;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            background: #2196f3;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>🎓 Student Management</h1>
+        <h2>➕ Add Student</h2>
+
+        <form method="POST" action="/add_student">
+
+            <label>Student Name:</label>
+            <input type="text" name="name" placeholder="Enter Student Name" required>
+
+            <label>Age:</label>
+            <input type="number" name="age" placeholder="Enter Age" required>
+
+            <label>Course:</label>
+            <input type="text" name="course" placeholder="Enter Course" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" placeholder="Enter Email" required>
+
+            <button type="submit" class="add-btn">
+                ➕ Add Student
+            </button>
+
+        </form>
+
+        <a href="/dashboard" class="back-btn">
+            🏠 Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>
